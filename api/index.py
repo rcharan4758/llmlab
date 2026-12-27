@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from fastapi import FastAPI, HTTPException  # noqa: E402
+from fastapi.responses import HTMLResponse  # noqa: E402
 from pydantic import BaseModel  # noqa: E402
 
 from llmlab.agents.research import ResearchAssistant  # noqa: E402
@@ -45,6 +46,11 @@ def _acl(role: str):
 
 def _ctx(c):
     return {"id": c.id, "doc": c.doc_id, "kind": c.kind, "text": c.text}
+
+
+@app.get("/", response_class=HTMLResponse)
+def home():
+    return (ROOT / "public" / "index.html").read_text(encoding="utf-8")
 
 
 @app.get("/api/info")
