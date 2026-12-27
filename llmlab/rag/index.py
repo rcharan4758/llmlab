@@ -13,7 +13,6 @@ from collections import Counter
 from dataclasses import dataclass, field
 
 import numpy as np
-from sklearn.feature_extraction.text import TfidfVectorizer
 
 from ..core.text import tokenize
 from .chunking import Chunk
@@ -51,6 +50,7 @@ class TfidfEmbedder:
     """Offline default for the 'dense' side."""
 
     def fit(self, texts: list[str]) -> "TfidfEmbedder":
+        from sklearn.feature_extraction.text import TfidfVectorizer
         self.vec = TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True, stop_words="english")
         self.vec.fit(texts)
         return self

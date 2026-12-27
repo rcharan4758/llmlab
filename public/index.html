@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>llmlab: a working LLM systems lab</title>
+<meta name="description" content="Enterprise RAG with access control, graph RAG, evals, LLM-as-judge, a self-healing gateway and a research agent. Live demo.">
+<style>
+:root{--bg:#0f1115;--card:#171a21;--line:#262b36;--tx:#e8eaf0;--mu:#9aa3b5;--ac:#6ea8ff;--ok:#4cc38a;--bad:#ef6b6b;--warn:#e5b341}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:980px;margin:0 auto;padding:24px 16px 64px}
+h1{margin:0 0 4px;font-size:26px}h2{font-size:18px;margin:0 0 8px}p{margin:6px 0}
+.sub{color:var(--mu)}.notice{background:#2a2412;border:1px solid #5a4a14;color:#f1d98a;padding:10px 12px;border-radius:8px;margin:14px 0;font-size:13px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}
+nav button{background:var(--card);color:var(--mu);border:1px solid var(--line);padding:8px 14px;border-radius:8px;cursor:pointer;font:inherit}
+nav button[aria-selected=true]{color:var(--tx);border-color:var(--ac)}
+section{display:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+section.on{display:block}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+input[type=text],select{background:#0f1218;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font:inherit}
+input[type=text]{flex:1;min-width:240px}
+button.go{background:var(--ac);color:#06101f;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer}
+button.chip{background:#0f1218;color:var(--mu);border:1px solid var(--line);border-radius:999px;padding:4px 10px;cursor:pointer;font-size:12px}
+.ans{border-left:3px solid var(--ac);padding:8px 12px;margin:12px 0;background:#10141b;border-radius:0 8px 8px 0}
+.ans.ref{border-color:var(--warn)}
+.ctx{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;font-size:13px;color:var(--mu)}
+.ctx b{color:var(--tx)}.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;background:#202636;color:var(--ac);margin-left:6px}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.mu{color:var(--mu)}code{background:#0f1218;padding:1px 5px;border-radius:4px}
+.step{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;font-size:13px}
+a{color:var(--ac)}footer{margin-top:28px;color:var(--mu);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+  <h1>llmlab</h1>
+  <p class="sub">A working LLM systems lab: RAG with access control, graph RAG, evals, LLM-as-judge, a self-healing gateway, and a research agent.</p>
+  <div class="notice" id="notice">Loading...</div>
+  <nav role="tablist">
+    <button role="tab" aria-selected="true" data-t="ask">Ask the documents</button>
+    <button role="tab" aria-selected="false" data-t="research">Research agent</button>
+    <button role="tab" aria-selected="false" data-t="gateway">Gateway failure drill</button>
+    <button role="tab" aria-selected="false" data-t="eval">Eval report</button>
+  </nav>
+
+  <section id="ask" class="on">
+    <h2>Ask a question over a company's documents</h2>
+    <p class="sub">Try the salary question as <b>Employee</b>, then as <b>HR</b>. Access control is enforced inside retrieval, so restricted text never reaches the model.</p>
+    <div class="row">
+      <input type="text" id="q" value="What is the base salary band for a Senior Engineer?">
+      <select id="role"><option value="employee">Role: Employee</option><option value="engineer">Role: Engineer</option><option value="hr">Role: HR</option></select>
+      <label class="mu"><input type="checkbox" id="graph"> Graph RAG</label>
+      <button class="go" id="askBtn">Ask</button>
+    </div>
+    <div class="row" id="chips"></div>
+    <div id="askOut"></div>
+  </section>
+
+  <section id="research">
+    <h2>Multi-agent research assistant</h2>
+    <p class="sub">A planner splits the question, researchers answer each part with citations, a critic checks gaps, a writer composes the report, under a hard cap on model calls.</p>
+    <div class="row">
+      <input type="text" id="rq" value="What is the PTO carry over limit and how long is parental leave?">
+      <label class="mu"><input type="checkbox" id="rgraph"> Graph RAG</label>
+      <button class="go" id="rBtn">Run</button>
+    </div>
+    <div id="rOut"></div>
+  </section>
+
+  <section id="gateway">
+    <h2>Self-healing gateway: break it on purpose</h2>
+    <p class="sub">Scripted provider failures, no network. Watch retries, fallback, the circuit breaker opening, and schema repair.</p>
+    <div class="row" id="gwBtns"></div>
+    <div id="gwOut"></div>
+  </section>
+
+  <section id="eval">
+    <h2>Eval report (27 questions)</h2>
+    <p class="sub">Retrieval, grounding and refusal metrics from the regression gate's committed baseline. These come from the offline stand-in model, so they show the harness working, not how a real model would score.</p>
+    <div id="evOut"></div>
+  </section>
+
+  <footer>Source and honest limits: <a href="https://github.com/rcharan4758/llmlab">github.com/rcharan4758/llmlab</a>. Real-model runs, LoRA training, and human labeling are described in the README.</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+async function api(path,opt){const r=await fetch(path,opt);const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.detail||j.error||r.statusText);return j}
+const post=(p,b)=>api(p,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",x===b));
+  document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===b.dataset.t));
+  if(b.dataset.t==="eval"&&!$("#evOut").innerHTML)loadEval();
+});
+api("/api/info").then(i=>{
+  $("#notice").textContent=i.notice+" "+i.chunks+" chunks, "+i.graph.entities+" graph entities.";
+  $("#chips").innerHTML=["How many days of PTO do full-time employees accrue per year?","What command rolls back the payment gateway?","Who does the team that owns the payment-gateway service report to?","What is the cafeteria menu on Fridays?"]
+    .map(q=>`<button class="chip">${esc(q)}</button>`).join("");
+  document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{$("#q").value=c.textContent;ask()});
+}).catch(e=>$("#notice").textContent="API unavailable: "+e.message);
+async function ask(){
+  $("#askOut").innerHTML='<p class="mu">Thinking...</p>';
+  try{const r=await post("/api/ask",{question:$("#q").value,role:$("#role").value,graph:$("#graph").checked});
+    $("#askOut").innerHTML=`<div class="ans ${r.refused?"ref":""}">${esc(r.answer)}${r.refused?'<div class="mu">Refused: nothing visible to this role supports an answer.</div>':""}</div>
+    <p class="mu">Citations: ${r.citations.map(c=>`<code>${esc(c)}</code>`).join(" ")||"none"} · prompt <code>${esc(r.prompt)}</code></p>
+    <h2 style="margin-top:14px">Retrieved context (${r.contexts.length})</h2>`+
+    r.contexts.map((c,i)=>`<div class="ctx"><b>[${i+1}] ${esc(c.doc)}</b><span class="tag">${esc(c.kind)}</span><br>${esc(c.text)}</div>`).join("");
+  }catch(e){$("#askOut").innerHTML=`<p class="bad">${esc(e.message)}</p>`}
+}
+$("#askBtn").onclick=ask;$("#q").onkeydown=e=>{if(e.key==="Enter")ask()};
+$("#rBtn").onclick=async()=>{
+  $("#rOut").innerHTML='<p class="mu">Running agents...</p>';
+  try{const r=await post("/api/research",{question:$("#rq").value,role:"employee",graph:$("#rgraph").checked});
+    $("#rOut").innerHTML=`<p class="mu">Plan: ${r.plan.map(esc).join(" → ")} · rounds ${r.rounds} · model calls ${r.llm_calls}</p>
+    <div class="ans">${esc(r.report).replace(/\n/g,"<br>")}</div>
+    <p class="mu">Citations: ${r.citations.map(c=>`<code>${esc(c)}</code>`).join(" ")||"none"}</p>`+
+    r.findings.map(f=>`<div class="step"><b>${esc(f.sub)}</b><br>${esc(f.answer)}</div>`).join("")+r.notes.map(n=>`<p class="mu">note: ${esc(n)}</p>`).join("");
+  }catch(e){$("#rOut").innerHTML=`<p class="bad">${esc(e.message)}</p>`}
+};
+const SC={healthy:"Healthy",flaky:"Flaky (500, 429)",primary_down:"Primary down",bad_json:"Bad JSON output",bad_request:"Bad request (400)"};
+$("#gwBtns").innerHTML=Object.entries(SC).map(([k,v])=>`<button class="chip" data-s="${k}">${v}</button>`).join("");
+document.querySelectorAll("#gwBtns .chip").forEach(b=>b.onclick=async()=>{
+  try{const g=await api("/api/gateway?scenario="+b.dataset.s);
+    $("#gwOut").innerHTML=g.steps.map(s=>`<div class="step"><b>Request ${s.request}</b>: ${s.ok?`<span class="ok">served by ${esc(s.served_by)}</span>${s.repairs?` after ${s.repairs} schema repair(s)`:""}`:`<span class="bad">failed (${s.status}): ${esc(s.error)}</span>`}<br><span class="mu">${s.attempts.map(a=>esc(a.provider)+": "+esc(a.outcome)).join(" → ")}</span></div>`).join("")+
+    `<p class="mu">Breakers: ${Object.entries(g.breakers).map(([k,v])=>`${esc(k)} <b>${esc(v.state)}</b>`).join(", ")} · retries ${g.metrics.retries}, fallbacks ${g.metrics.fallbacks}, breaker trips ${g.metrics.breaker_trips}</p>`;
+  }catch(e){$("#gwOut").innerHTML=`<p class="bad">${esc(e.message)}</p>`}
+});
+async function loadEval(){
+  const e=await api("/api/eval");
+  $("#evOut").innerHTML=`<table>${Object.entries(e.metrics).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}</table>`;
+}
+</script>
+</body>
+</html>

@@ -15,8 +15,6 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 import numpy as np
-from scipy.stats import spearmanr
-from sklearn.metrics import cohen_kappa_score
 
 
 @dataclass
@@ -56,6 +54,9 @@ def calibrate(human: dict[str, int], judge: dict[str, int | None], pass_threshol
         raise ValueError(f"need at least 5 labelled items with judge scores, got {len(ids)}")
     h = np.array([human[i] for i in ids], dtype=float)
     j = np.array([judge[i] for i in ids], dtype=float)
+
+    from scipy.stats import spearmanr
+    from sklearn.metrics import cohen_kappa_score
 
     kappa = float(cohen_kappa_score(h.astype(int), j.astype(int), weights="quadratic", labels=[1, 2, 3, 4, 5]))
     rho = float(spearmanr(h, j).statistic) if np.std(h) > 0 and np.std(j) > 0 else 0.0

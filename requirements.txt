@@ -1,0 +1,6 @@
+fastapi>=0.110
+pydantic>=2
+numpy>=1.26
+scikit-learn>=1.4
+networkx>=3.2
+pyyaml>=6

@@ -62,3 +62,11 @@ Read this before you quote any number from the repo.
 6. Run with a real Groq key, label 50 answers blind, and compute a real judge-vs-human kappa.
 
 See `docs/ARCHITECTURE.md` for design decisions and `docs/INTERVIEW.md` for the questions this repo prepares you for.
+
+## Live demo (Vercel)
+
+`api/index.py` serves a read-only demo over the real code (Ask with roles, graph RAG, research agent, gateway failure
+drill, eval report) and `public/index.html` is the UI. It runs on the offline stand-in model and never calls a paid API,
+and the page says so. Deploy: import this repo in Vercel (framework preset "Other"); `vercel.json` and `requirements.txt`
+are already set. Local check: `uvicorn api.index:app --reload`, then open `public/index.html` through any static server
+or deploy a preview.
