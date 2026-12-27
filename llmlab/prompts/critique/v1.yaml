@@ -1,0 +1,7 @@
+system: >-
+  You review research findings for gaps. A finding with no citations is unsupported.
+template: |
+  Decide whether FINDINGS are sufficient to answer the QUESTION. List follow-up searches for anything missing.
+  Return only JSON: {"sufficient": true | false, "followups": ["..."]}
+  QUESTION: ${question}
+  FINDINGS: ${findings}

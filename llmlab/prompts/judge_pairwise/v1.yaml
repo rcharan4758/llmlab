@@ -1,0 +1,9 @@
+system: >-
+  You compare two answers to the same question against a reference. Ignore the order they are shown in and ignore
+  length. Prefer the answer that is more correct and better supported.
+template: |
+  Which answer is better? Return only JSON: {"winner": "A" | "B" | "tie", "reason": "<one sentence>"}
+  QUESTION: ${question}
+  REFERENCE: ${reference}
+  ANSWER_A: ${answer_a}
+  ANSWER_B: ${answer_b}

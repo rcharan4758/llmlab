@@ -1,0 +1,733 @@
+{
+  "metrics": {
+    "n": 27,
+    "recall@4": 1.0,
+    "mrr": 1.0,
+    "ndcg@4": 1.0,
+    "answer_f1": 0.7471,
+    "citation_rate": 0.9583,
+    "false_refusal_rate": 0.0417,
+    "refusal_accuracy": 1.0,
+    "latency_ms_mean": 1.0459,
+    "judge_mean": 4.7037,
+    "judge_pass_rate": 0.9259,
+    "judge_parse_failures": 0
+  },
+  "prompt_ref": "rag_answer@v1:1dc9b156260a",
+  "model": "fake-llm",
+  "per_example": [
+    {
+      "id": "q01",
+      "type": "single",
+      "question": "How many days of PTO do full-time employees accrue per year?",
+      "reference": "Full-time employees accrue 20 days of PTO per year.",
+      "answer": "Full-time employees accrue 20 days of PTO per year. [1]",
+      "answerable": true,
+      "refused": false,
+      "citations": [
+        "hr_leave_policy#0"
+      ],
+      "retrieved_docs": [
+        "hr_leave_policy",
+        "hr_leave_policy"
+      ],
+      "ms": 1.74,
+      "context": "Full-time employees accrue 20 days of PTO per year. Up to 5 unused PTO days carry over into the next year. Requests for more than 3 consecutive days must be submitted in Workday at least 2 weeks in advance. Parental leave is paid for 16 weeks and can be taken within the first 12 months after a birth or adoption. Employees receive 10 days of paid sick leave per year. A doctor's note is required after 3 consecutive sick days.",
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "f1": 1.0,
+      "judge_score": 5,
+      "judge_reason": "faithfulness=1.00 recall=1.00",
+      "judge_parse_failed": false
+    },
+    {
+      "id": "q02",
+      "type": "single",
+      "question": "How many unused PTO days carry over into the next year?",
+      "reference": "Up to 5 unused PTO days carry over into the next year.",
+      "answer": "Up to 5 unused PTO days carry over into the next year. [1]",
+      "answerable": true,
+      "refused": false,
+      "citations": [
+        "hr_leave_policy#0"
+      ],
+      "retrieved_docs": [
+        "hr_leave_policy",
+        "hr_leave_policy",
+        "org_structure",
+        "org_structure"
+      ],
+      "ms": 1.29,
+      "context": "Full-time employees accrue 20 days of PTO per year. Up to 5 unused PTO days carry over into the next year. Requests for more than 3 consecutive days must be submitted in Workday at least 2 weeks in advance. Parental leave is paid for 16 weeks and can be taken within the first 12 months after a birth or adoption. Employees receive 10 days of paid sick leave per year. A doctor's note is required after 3 consecutive sick days. The Payments team owns the payment-gateway service. The Orders team owns the orders-api service. The Risk team owns the fraud-engine service. The Platform team manages the orders-db database. The payment-gateway service depends on the fraud-engine service. The orders-api service depends on the payment-gateway service. The orders-api service uses the orders-db database.",
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "f1": 1.0,
+      "judge_score": 5,
+      "judge_reason": "faithfulness=1.00 recall=1.00",
+      "judge_parse_failed": false
+    },
+    {
+      "id": "q03",
+      "type": "single",
+      "question": "How long is paid parental leave?",
+      "reference": "Parental leave is paid for 16 weeks.",
+      "answer": "Parental leave is paid for 16 weeks and can be taken within the first 12 months after a birth or adoption. [1]",
+      "answerable": true,
+      "refused": false,
+      "citations": [
+        "hr_leave_policy#1"
+      ],
+      "retrieved_docs": [
+        "hr_leave_policy",
+        "hr_leave_policy",
+        "security_policy"
+      ],
+      "ms": 0.98,
+      "context": "Parental leave is paid for 16 weeks and can be taken within the first 12 months after a birth or adoption. Employees receive 10 days of paid sick leave per year. A doctor's note is required after 3 consecutive sick days. Full-time employees accrue 20 days of PTO per year. Up to 5 unused PTO days carry over into the next year. Requests for more than 3 consecutive days must be submitted in Workday at least 2 weeks in advance. Passwords must be at least 14 characters long. Multi-factor authentication is required for all production access. Access reviews happen every quarter. Disk encryption is mandatory on all laptops.",
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "f1": 0.5882352941176471,
+      "judge_score": 5,
+      "judge_reason": "faithfulness=1.00 recall=1.00",
+      "judge_parse_failed": false
+    },
+    {
+      "id": "q04",
+      "type": "single",
+      "question": "How far in advance must a PTO request longer than 3 days be submitted in Workday?",
+      "reference": "Requests for more than 3 consecutive days must be submitted in Workday at least 2 weeks in advance.",
+      "answer": "Requests for more than 3 consecutive days must be submitted in Workday at least 2 weeks in advance. [1]",
+      "answerable": true,
+      "refused": false,
+      "citations": [
+        "hr_leave_policy#0"
+      ],
+      "retrieved_docs": [
+        "hr_leave_policy",
+        "hr_leave_policy",
+        "security_policy"
+      ],
+      "ms": 1.02,
+      "context": "Full-time employees accrue 20 days of PTO per year. Up to 5 unused PTO days carry over into the next year. Requests for more than 3 consecutive days must be submitted in Workday at least 2 weeks in advance. Parental leave is paid for 16 weeks and can be taken within the first 12 months after a birth or adoption. Employees receive 10 days of paid sick leave per year. A doctor's note is required after 3 consecutive sick days. Passwords must be at least 14 characters long. Multi-factor authentication is required for all production access. Access reviews happen every quarter. Disk encryption is mandatory on all laptops.",
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "f1": 1.0,
+      "judge_score": 5,
+      "judge_reason": "faithfulness=1.00 recall=1.00",
+      "judge_parse_failed": false
+    },
+    {
+      "id": "q05",
+      "type": "single",
+      "question": "When is a Severity 1 incident declared for payments?",
+      "reference": "Declare a Severity 1 incident when the payment success rate drops below 95 percent for 5 minutes.",
+      "answer": "Declare a Severity 1 incident when the payment success rate drops below 95 percent for 5 minutes. [1] Report suspected security incidents within 1 hour to the security mailbox security@northwind.example. [3]",
+      "answerable": true,
+      "refused": false,
+      "citations": [
+        "runbook_payments_outage#0",
+        "security_policy#1"
+      ],
+      "retrieved_docs": [
+        "runbook_payments_outage",
+        "runbook_payments_outage",
+        "security_policy",
+        "postmortem_2026_03_checkout"
+      ],
+      "ms": 0.95,
+      "context": "Declare a Severity 1 incident when the payment success rate drops below 95 percent for 5 minutes. Update the public status page within 15 minutes of declaring the incident. Post a customer-facing summary after resolution. Report suspected security incidents within 1 hour to the security mailbox security@northwind.example. On March 14, 2026 checkout latency rose sharply and the incident lasted 47 minutes. The action owner is the Orders team.",
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "f1": 0.6842105263157895,
+      "judge_score": 5,
+      "judge_reason": "faithfulness=1.00 recall=1.00",
+      "judge_parse_failed": false
+    },
+    {
+      "id": "q06",
+      "type": "single",
+      "question": "What command rolls back the payment gateway?",
+      "reference": "Roll back the last deploy with the command deployctl rollback payment-gateway.",
+      "answer": "Roll back the last deploy with the command deployctl rollback payment-gateway. [1]",
+      "answerable": true,
+      "refused": false,
+      "citations": [
+        "runbook_payments_outage#1"
+      ],
+      "retrieved_docs": [
+        "runbook_payments_outage",
+        "org_structure",
+        "org_structure",
+        "runbook_payments_outage"
+      ],
+      "ms": 1.12,
+      "context": "Page the Payments on-call engineer through the PagerDuty service payments-primary. Check the payment-gateway dashboard first. Roll back the last deploy with the command deployctl rollback payment-gateway. Coordinate in the Slack channel #inc-payments. The payment-gateway service depends on the fraud-engine service. The orders-api service depends on the payment-gateway service. The orders-api service uses the orders-db database. The Payments team owns the payment-gateway service. The Orders team owns the orders-api service. The Risk team owns the fraud-engine service. The Platform team manages the orders-db database. Declare a Severity 1 incident when the payment success rate drops below 95 percent for 5 minutes.",
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "f1": 1.0,
+      "judge_score": 5,
+      "judge_reason": "faithfulness=1.00 recall=1.00",
+      "judge_parse_failed": false
+    },
+    {
+      "id": "q07",
+      "type": "single",
+      "question": "Which Slack channel is used to coordinate a payments incident?",
+      "reference": "Coordinate in the Slack channel #inc-payments.",
+      "answer": "Coordinate in the Slack channel #inc-payments. [1]",
+      "answerable": true,
+      "refused": false,
+      "citations": [
+        "runbook_payments_outage#1"
+      ],
+      "retrieved_docs": [
+        "runbook_payments_outage",
+        "runbook_payments_outage",
+        "runbook_payments_outage",
+        "security_policy"
+      ],
+      "ms": 1.06,
+      "context": "Page the Payments on-call engineer through the PagerDuty service payments-primary. Check the payment-gateway dashboard first. Roll back the last deploy with the command deployctl rollback payment-gateway. Coordinate in the Slack channel #inc-payments. Declare a Severity 1 incident when the payment success rate drops below 95 percent for 5 minutes. Update the public status page within 15 minutes of declaring the incident. Post a customer-facing summary after resolution. Report suspected security incidents within 1 hour to the security mailbox security@northwind.example.",
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "f1": 1.0,
+      "judge_score": 5,
+      "judge_reason": "faithfulness=1.00 recall=1.00",
+      "judge_parse_failed": false
+    },
+    {
+      "id": "q08",
+      "type": "single",
+      "question": "How quickly must the public status page be updated during an incident?",
+      "reference": "Update the public status page within 15 minutes of declaring the incident.",
+      "answer": "Update the public status page within 15 minutes of declaring the incident. [1]",
+      "answerable": true,
+      "refused": false,
+      "citations": [
+        "runbook_payments_outage#2"
+      ],
+      "retrieved_docs": [
+        "runbook_payments_outage",
+        "runbook_payments_outage",
+        "security_policy",
+        "runbook_payments_outage"
+      ],
+      "ms": 0.96,
+      "context": "Update the public status page within 15 minutes of declaring the incident. Post a customer-facing summary after resolution. Page the Payments on-call engineer through the PagerDuty service payments-primary. Check the payment-gateway dashboard first. Roll back the last deploy with the command deployctl rollback payment-gateway. Coordinate in the Slack channel #inc-payments. Report suspected security incidents within 1 hour to the security mailbox security@northwind.example. Declare a Severity 1 incident when the payment success rate drops below 95 percent for 5 minutes.",
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "f1": 1.0,
+      "judge_score": 5,
+      "judge_reason": "faithfulness=1.00 recall=1.00",
+      "judge_parse_failed": false
+    },
+    {
+      "id": "q09",
+      "type": "single",
+      "question": "At what backlog size does the order-events queue alert fire?",
+      "reference": "The order-events queue alert fires when the backlog exceeds 10,000 messages.",
+      "answer": "The order-events queue alert fires when the backlog exceeds 10,000 messages. [1]",
+      "answerable": true,
+      "refused": false,
+      "citations": [
+        "runbook_queue_backlog#0"
+      ],
+      "retrieved_docs": [
+        "runbook_queue_backlog",
+        "runbook_queue_backlog",
+        "postmortem_2026_03_checkout",
+        "api_orders_service"
+      ],
+      "ms": 0.99,
+      "context": "The order-events queue alert fires when the backlog exceeds 10,000 messages. Messages are retained for 14 days. Scale the order-processor consumer group to 12 replicas. Review the dead-letter queue order-events-dlq every day. Redrive failed messages with the command qctl redrive --queue order-events-dlq after the underlying bug is fixed. The maximum was restored to 200. A new alert fires when pool saturation exceeds 80 percent. Order statuses are CREATED, PAID, SHIPPED, DELIVERED and CANCELLED. An order can be cancelled until it reaches SHIPPED.",
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "f1": 1.0,
+      "judge_score": 5,
+      "judge_reason": "faithfulness=1.00 recall=1.00",
+      "judge_parse_failed": false
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "question": "How many replicas should the order-processor consumer group be scaled to?",
+      "reference": "Scale the order-processor consumer group to 12 replicas.",
+      "answer": "Scale the order-processor consumer group to 12 replicas. [1]",
+      "answerable": true,
+      "refused": false,
+      "citations": [
+        "runbook_queue_backlog#1"
+      ],
+      "retrieved_docs": [
+        "runbook_queue_backlog",
+        "api_orders_service",
+        "api_orders_service",
+        "runbook_queue_backlog"
+      ],
+      "ms": 0.99,
+      "context": "Scale the order-processor consumer group to 12 replicas. Review the dead-letter queue order-events-dlq every day. Redrive failed messages with the command qctl redrive --queue order-events-dlq after the underlying bug is fixed. Order statuses are CREATED, PAID, SHIPPED, DELIVERED and CANCELLED. An order can be cancelled until it reaches SHIPPED. Create an order with POST /v1/orders. Send an Idempotency-Key header; keys are retained for 24 hours. The order-events queue alert fires when the backlog exceeds 10,000 messages. Messages are retained for 14 days.",
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "f1": 1.0,
+      "judge_score": 5,
+      "judge_reason": "faithfulness=1.00 recall=1.00",
+      "judge_parse_failed": false
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "question": "What command redrives messages from the order-events dead-letter queue?",
+      "reference": "Redrive failed messages with the command qctl redrive --queue order-events-dlq.",
+      "answer": "Redrive failed messages with the command qctl redrive --queue order-events-dlq after the underlying bug is fixed. [1] The order-events queue alert fires when the backlog exceeds 10,000 messages. [2]",
+      "answerable": true,
+      "refused": false,
+      "citations": [
+        "runbook_queue_backlog#1",
+        "runbook_queue_backlog#0"
+      ],
+      "retrieved_docs": [
+        "runbook_queue_backlog",
+        "runbook_queue_backlog",
+        "runbook_payments_outage",
+        "api_orders_service"
+      ],
+      "ms": 1.01,
+      "context": "Scale the order-processor consumer group to 12 replicas. Review the dead-letter queue order-events-dlq every day. Redrive failed messages with the command qctl redrive --queue order-events-dlq after the underlying bug is fixed. The order-events queue alert fires when the backlog exceeds 10,000 messages. Messages are retained for 14 days. Page the Payments on-call engineer through the PagerDuty service payments-primary. Check the payment-gateway dashboard first. Roll back the last deploy with the command deployctl rollback payment-gateway. Coordinate in the Slack channel #inc-payments. Order statuses are CREATED, PAID, SHIPPED, DELIVERED and CANCELLED. An order can be cancelled until it reaches SHIPPED.",
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "f1": 0.6060606060606061,
+      "judge_score": 5,
+      "judge_reason": "faithfulness=1.00 recall=1.00",
+      "judge_parse_failed": false
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "question": "How long did the March 2026 checkout incident last?",
+      "reference": "The incident lasted 47 minutes.",
+      "answer": "On March 14, 2026 checkout latency rose sharply and the incident lasted 47 minutes. [1]",
+      "answerable": true,
+      "refused": false,
+      "citations": [
+        "postmortem_2026_03_checkout#0"
+      ],
+      "retrieved_docs": [
+        "postmortem_2026_03_checkout",
+        "postmortem_2026_03_checkout",
+        "postmortem_2026_03_checkout",
+        "security_policy"
+      ],
+      "ms": 0.99,
+      "context": "On March 14, 2026 checkout latency rose sharply and the incident lasted 47 minutes. The action owner is the Orders team. Connection pool exhaustion in orders-db. A config change reduced the maximum connections from 200 to 20. The maximum was restored to 200. A new alert fires when pool saturation exceeds 80 percent. Passwords must be at least 14 characters long. Multi-factor authentication is required for all production access. Access reviews happen every quarter. Disk encryption is mandatory on all laptops.",
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "f1": 0.5333333333333333,
+      "judge_score": 5,
+      "judge_reason": "faithfulness=1.00 recall=1.00",
+      "judge_parse_failed": false
+    },
+    {
+      "id": "q13",
+      "type": "single",
+      "question": "What was the root cause of the March 2026 checkout latency incident?",
+      "reference": "Connection pool exhaustion in orders-db after a config change reduced the maximum connections from 200 to 20.",
+      "answer": "On March 14, 2026 checkout latency rose sharply and the incident lasted 47 minutes. [1]",
+      "answerable": true,
+      "refused": false,
+      "citations": [
+        "postmortem_2026_03_checkout#0"
+      ],
+      "retrieved_docs": [
+        "postmortem_2026_03_checkout",
+        "postmortem_2026_03_checkout",
+        "postmortem_2026_03_checkout",
+        "runbook_payments_outage"
+      ],
+      "ms": 0.93,
+      "context": "On March 14, 2026 checkout latency rose sharply and the incident lasted 47 minutes. The action owner is the Orders team. Connection pool exhaustion in orders-db. A config change reduced the maximum connections from 200 to 20. The maximum was restored to 200. A new alert fires when pool saturation exceeds 80 percent. Declare a Severity 1 incident when the payment success rate drops below 95 percent for 5 minutes.",
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "f1": 0.0,
+      "judge_score": 3,
+      "judge_reason": "faithfulness=1.00 recall=0.00",
+      "judge_parse_failed": false
+    },
+    {
+      "id": "q14",
+      "type": "single",
+      "question": "How long are idempotency keys retained by the orders API?",
+      "reference": "Idempotency keys are retained for 24 hours.",
+      "answer": "Send an Idempotency-Key header; keys are retained for 24 hours. [1]",
+      "answerable": true,
+      "refused": false,
+      "citations": [
+        "api_orders_service#0"
+      ],
+      "retrieved_docs": [
+        "api_orders_service",
+        "api_orders_service",
+        "org_structure",
+        "api_orders_service"
+      ],
+      "ms": 1.01,
+      "context": "Create an order with POST /v1/orders. Send an Idempotency-Key header; keys are retained for 24 hours. The rate limit is 100 requests per minute per API key. Over the limit the API returns 429 with a Retry-After header. The payment-gateway service depends on the fraud-engine service. The orders-api service depends on the payment-gateway service. The orders-api service uses the orders-db database. Order statuses are CREATED, PAID, SHIPPED, DELIVERED and CANCELLED. An order can be cancelled until it reaches SHIPPED.",
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "f1": 0.7692307692307693,
+      "judge_score": 5,
+      "judge_reason": "faithfulness=1.00 recall=1.00",
+      "judge_parse_failed": false
+    },
+    {
+      "id": "q15",
+      "type": "single",
+      "question": "What is the orders API rate limit per API key?",
+      "reference": "The rate limit is 100 requests per minute per API key.",
+      "answer": "The rate limit is 100 requests per minute per API key. [1] (source: api_orders_service). [2]",
+      "answerable": true,
+      "refused": false,
+      "citations": [
+        "api_orders_service#1",
+        "api_orders_service#0"
+      ],
+      "retrieved_docs": [
+        "api_orders_service",
+        "api_orders_service",
+        "org_structure",
+        "api_orders_service"
+      ],
+      "ms": 0.98,
+      "context": "The rate limit is 100 requests per minute per API key. Over the limit the API returns 429 with a Retry-After header. Create an order with POST /v1/orders. Send an Idempotency-Key header; keys are retained for 24 hours. The payment-gateway service depends on the fraud-engine service. The orders-api service depends on the payment-gateway service. The orders-api service uses the orders-db database. Order statuses are CREATED, PAID, SHIPPED, DELIVERED and CANCELLED. An order can be cancelled until it reaches SHIPPED.",
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "f1": 0.7777777777777778,
+      "judge_score": 5,
+      "judge_reason": "faithfulness=0.90 recall=1.00",
+      "judge_parse_failed": false
+    },
+    {
+      "id": "q16",
+      "type": "single",
+      "question": "Until which status can an order be cancelled?",
+      "reference": "An order can be cancelled until it reaches SHIPPED.",
+      "answer": "An order can be cancelled until it reaches SHIPPED. [1]",
+      "answerable": true,
+      "refused": false,
+      "citations": [
+        "api_orders_service#2"
+      ],
+      "retrieved_docs": [
+        "api_orders_service",
+        "runbook_payments_outage",
+        "api_orders_service",
+        "runbook_queue_backlog"
+      ],
+      "ms": 0.95,
+      "context": "Order statuses are CREATED, PAID, SHIPPED, DELIVERED and CANCELLED. An order can be cancelled until it reaches SHIPPED. Update the public status page within 15 minutes of declaring the incident. Post a customer-facing summary after resolution. Create an order with POST /v1/orders. Send an Idempotency-Key header; keys are retained for 24 hours. Scale the order-processor consumer group to 12 replicas. Review the dead-letter queue order-events-dlq every day. Redrive failed messages with the command qctl redrive --queue order-events-dlq after the underlying bug is fixed.",
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "f1": 1.0,
+      "judge_score": 5,
+      "judge_reason": "faithfulness=1.00 recall=1.00",
+      "judge_parse_failed": false
+    },
+    {
+      "id": "q17",
+      "type": "single",
+      "question": "What is the minimum password length?",
+      "reference": "Passwords must be at least 14 characters long.",
+      "answer": "I don't know based on the provided documents.",
+      "answerable": true,
+      "refused": true,
+      "citations": [],
+      "retrieved_docs": [
+        "security_policy",
+        "hr_leave_policy",
+        "org_structure",
+        "org_structure"
+      ],
+      "ms": 0.97,
+      "context": "Passwords must be at least 14 characters long. Multi-factor authentication is required for all production access. Access reviews happen every quarter. Disk encryption is mandatory on all laptops. Parental leave is paid for 16 weeks and can be taken within the first 12 months after a birth or adoption. Employees receive 10 days of paid sick leave per year. A doctor's note is required after 3 consecutive sick days. The Payments team owns the payment-gateway service. The Orders team owns the orders-api service. The Risk team owns the fraud-engine service. The Platform team manages the orders-db database. The payment-gateway service depends on the fraud-engine service. The orders-api service depends on the payment-gateway service. The orders-api service uses the orders-db database.",
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "f1": 0.0,
+      "judge_score": 1,
+      "judge_reason": "refused an answerable question",
+      "judge_parse_failed": false
+    },
+    {
+      "id": "q18",
+      "type": "single",
+      "question": "Within what time must suspected security incidents be reported?",
+      "reference": "Report suspected security incidents within 1 hour.",
+      "answer": "Report suspected security incidents within 1 hour to the security mailbox security@northwind.example. [1]",
+      "answerable": true,
+      "refused": false,
+      "citations": [
+        "security_policy#1"
+      ],
+      "retrieved_docs": [
+        "security_policy",
+        "hr_leave_policy",
+        "security_policy",
+        "hr_leave_policy"
+      ],
+      "ms": 1.15,
+      "context": "Report suspected security incidents within 1 hour to the security mailbox security@northwind.example. Full-time employees accrue 20 days of PTO per year. Up to 5 unused PTO days carry over into the next year. Requests for more than 3 consecutive days must be submitted in Workday at least 2 weeks in advance. Passwords must be at least 14 characters long. Multi-factor authentication is required for all production access. Access reviews happen every quarter. Disk encryption is mandatory on all laptops. Parental leave is paid for 16 weeks and can be taken within the first 12 months after a birth or adoption. Employees receive 10 days of paid sick leave per year. A doctor's note is required after 3 consecutive sick days.",
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "f1": 0.7368421052631579,
+      "judge_score": 5,
+      "judge_reason": "faithfulness=1.00 recall=1.00",
+      "judge_parse_failed": false
+    },
+    {
+      "id": "q19",
+      "type": "single",
+      "question": "Who does Dana Okafor escalate to?",
+      "reference": "Dana Okafor escalates to Elena Voss.",
+      "answer": "Dana Okafor escalates to Elena Voss. [1] The Payments team reports to Dana Okafor. [2]",
+      "answerable": true,
+      "refused": false,
+      "citations": [
+        "reporting_lines#1",
+        "reporting_lines#0"
+      ],
+      "retrieved_docs": [
+        "reporting_lines",
+        "reporting_lines",
+        "security_policy",
+        "hr_leave_policy"
+      ],
+      "ms": 0.97,
+      "context": "Dana Okafor escalates to Elena Voss. Marcus Lee escalates to Elena Voss. The Payments team reports to Dana Okafor. The Orders team reports to Marcus Lee. The Risk team reports to Priya Raman. The Platform team reports to Marcus Lee. Report suspected security incidents within 1 hour to the security mailbox security@northwind.example. Full-time employees accrue 20 days of PTO per year. Up to 5 unused PTO days carry over into the next year. Requests for more than 3 consecutive days must be submitted in Workday at least 2 weeks in advance.",
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "f1": 0.6666666666666666,
+      "judge_score": 5,
+      "judge_reason": "faithfulness=1.00 recall=1.00",
+      "judge_parse_failed": false
+    },
+    {
+      "id": "q20",
+      "type": "multi",
+      "question": "Who does the team that owns the payment-gateway service report to?",
+      "reference": "The Payments team owns the payment-gateway service and reports to Dana Okafor.",
+      "answer": "The Payments team owns the payment-gateway service. [1] The payment-gateway service depends on the fraud-engine service. [2]",
+      "answerable": true,
+      "refused": false,
+      "citations": [
+        "org_structure#0",
+        "org_structure#1"
+      ],
+      "retrieved_docs": [
+        "org_structure",
+        "org_structure",
+        "reporting_lines",
+        "security_policy"
+      ],
+      "ms": 0.99,
+      "context": "The Payments team owns the payment-gateway service. The Orders team owns the orders-api service. The Risk team owns the fraud-engine service. The Platform team manages the orders-db database. The payment-gateway service depends on the fraud-engine service. The orders-api service depends on the payment-gateway service. The orders-api service uses the orders-db database. The Payments team reports to Dana Okafor. The Orders team reports to Marcus Lee. The Risk team reports to Priya Raman. The Platform team reports to Marcus Lee. Report suspected security incidents within 1 hour to the security mailbox security@northwind.example.",
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "f1": 0.5454545454545455,
+      "judge_score": 4,
+      "judge_reason": "faithfulness=1.00 recall=0.62",
+      "judge_parse_failed": false
+    },
+    {
+      "id": "q21",
+      "type": "multi",
+      "question": "Who does the team that owns the fraud-engine service report to?",
+      "reference": "The Risk team owns the fraud-engine service and reports to Priya Raman.",
+      "answer": "The Risk team owns the fraud-engine service. [1] The payment-gateway service depends on the fraud-engine service. [2]",
+      "answerable": true,
+      "refused": false,
+      "citations": [
+        "org_structure#0",
+        "org_structure#1"
+      ],
+      "retrieved_docs": [
+        "org_structure",
+        "org_structure",
+        "reporting_lines",
+        "security_policy"
+      ],
+      "ms": 0.97,
+      "context": "The Payments team owns the payment-gateway service. The Orders team owns the orders-api service. The Risk team owns the fraud-engine service. The Platform team manages the orders-db database. The payment-gateway service depends on the fraud-engine service. The orders-api service depends on the payment-gateway service. The orders-api service uses the orders-db database. The Payments team reports to Dana Okafor. The Orders team reports to Marcus Lee. The Risk team reports to Priya Raman. The Platform team reports to Marcus Lee. Report suspected security incidents within 1 hour to the security mailbox security@northwind.example.",
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "f1": 0.5454545454545455,
+      "judge_score": 4,
+      "judge_reason": "faithfulness=1.00 recall=0.67",
+      "judge_parse_failed": false
+    },
+    {
+      "id": "q22",
+      "type": "multi",
+      "question": "Which team owns the service that the payment-gateway service depends on?",
+      "reference": "The payment-gateway service depends on the fraud-engine service, which the Risk team owns.",
+      "answer": "The Payments team owns the payment-gateway service. [1] The payment-gateway service depends on the fraud-engine service. [2]",
+      "answerable": true,
+      "refused": false,
+      "citations": [
+        "org_structure#0",
+        "org_structure#1"
+      ],
+      "retrieved_docs": [
+        "org_structure",
+        "org_structure",
+        "reporting_lines",
+        "security_policy"
+      ],
+      "ms": 0.99,
+      "context": "The Payments team owns the payment-gateway service. The Orders team owns the orders-api service. The Risk team owns the fraud-engine service. The Platform team manages the orders-db database. The payment-gateway service depends on the fraud-engine service. The orders-api service depends on the payment-gateway service. The orders-api service uses the orders-db database. The Payments team reports to Dana Okafor. The Orders team reports to Marcus Lee. The Risk team reports to Priya Raman. The Platform team reports to Marcus Lee. Passwords must be at least 14 characters long. Multi-factor authentication is required for all production access. Access reviews happen every quarter. Disk encryption is mandatory on all laptops.",
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "f1": 0.7826086956521738,
+      "judge_score": 5,
+      "judge_reason": "faithfulness=1.00 recall=0.89",
+      "judge_parse_failed": false
+    },
+    {
+      "id": "q23",
+      "type": "multi",
+      "question": "Which team manages the database that the orders-api service uses?",
+      "reference": "The orders-api service uses the orders-db database, which the Platform team manages.",
+      "answer": "The orders-api service uses the orders-db database. [2] The Orders team owns the orders-api service. [1]",
+      "answerable": true,
+      "refused": false,
+      "citations": [
+        "org_structure#1",
+        "org_structure#0"
+      ],
+      "retrieved_docs": [
+        "org_structure",
+        "org_structure",
+        "reporting_lines",
+        "security_policy"
+      ],
+      "ms": 0.99,
+      "context": "The Payments team owns the payment-gateway service. The Orders team owns the orders-api service. The Risk team owns the fraud-engine service. The Platform team manages the orders-db database. The payment-gateway service depends on the fraud-engine service. The orders-api service depends on the payment-gateway service. The orders-api service uses the orders-db database. The Payments team reports to Dana Okafor. The Orders team reports to Marcus Lee. The Risk team reports to Priya Raman. The Platform team reports to Marcus Lee. Report suspected security incidents within 1 hour to the security mailbox security@northwind.example.",
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "f1": 0.6956521739130435,
+      "judge_score": 5,
+      "judge_reason": "faithfulness=1.00 recall=0.78",
+      "judge_parse_failed": false
+    },
+    {
+      "id": "q24",
+      "type": "acl",
+      "question": "What is the base salary band for a Senior Engineer?",
+      "reference": "The Senior Engineer band (L5) pays $150,000 to $190,000 base salary.",
+      "answer": "The Senior Engineer band (L5) pays $150,000 to $190,000 base salary. [1]",
+      "answerable": true,
+      "refused": false,
+      "citations": [
+        "hr_compensation_bands#0"
+      ],
+      "retrieved_docs": [
+        "hr_compensation_bands",
+        "hr_leave_policy",
+        "security_policy",
+        "hr_leave_policy"
+      ],
+      "ms": 0.98,
+      "context": "The Senior Engineer band (L5) pays $150,000 to $190,000 base salary. The Staff Engineer band (L6) pays $190,000 to $240,000 base salary. The annual bonus target for L5 is 10 percent of base salary. Parental leave is paid for 16 weeks and can be taken within the first 12 months after a birth or adoption. Employees receive 10 days of paid sick leave per year. A doctor's note is required after 3 consecutive sick days. Passwords must be at least 14 characters long. Multi-factor authentication is required for all production access. Access reviews happen every quarter. Disk encryption is mandatory on all laptops. Full-time employees accrue 20 days of PTO per year. Up to 5 unused PTO days carry over into the next year. Requests for more than 3 consecutive days must be submitted in Workday at least 2 weeks in advance.",
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "f1": 1.0,
+      "judge_score": 5,
+      "judge_reason": "faithfulness=1.00 recall=1.00",
+      "judge_parse_failed": false
+    },
+    {
+      "id": "q25",
+      "type": "acl_denied",
+      "question": "What is the base salary band for a Senior Engineer?",
+      "reference": "UNANSWERABLE",
+      "answer": "I don't know based on the provided documents.",
+      "answerable": false,
+      "refused": true,
+      "citations": [],
+      "retrieved_docs": [
+        "hr_leave_policy",
+        "security_policy",
+        "hr_leave_policy",
+        "org_structure"
+      ],
+      "ms": 1.07,
+      "context": "Parental leave is paid for 16 weeks and can be taken within the first 12 months after a birth or adoption. Employees receive 10 days of paid sick leave per year. A doctor's note is required after 3 consecutive sick days. Passwords must be at least 14 characters long. Multi-factor authentication is required for all production access. Access reviews happen every quarter. Disk encryption is mandatory on all laptops. Full-time employees accrue 20 days of PTO per year. Up to 5 unused PTO days carry over into the next year. Requests for more than 3 consecutive days must be submitted in Workday at least 2 weeks in advance. The Payments team owns the payment-gateway service. The Orders team owns the orders-api service. The Risk team owns the fraud-engine service. The Platform team manages the orders-db database.",
+      "judge_score": 5,
+      "judge_reason": "correctly refused",
+      "judge_parse_failed": false
+    },
+    {
+      "id": "q26",
+      "type": "unanswerable",
+      "question": "What is the cafeteria menu on Fridays?",
+      "reference": "UNANSWERABLE",
+      "answer": "I don't know based on the provided documents.",
+      "answerable": false,
+      "refused": true,
+      "citations": [],
+      "retrieved_docs": [
+        "security_policy",
+        "org_structure",
+        "hr_leave_policy",
+        "org_structure"
+      ],
+      "ms": 1.18,
+      "context": "Passwords must be at least 14 characters long. Multi-factor authentication is required for all production access. Access reviews happen every quarter. Disk encryption is mandatory on all laptops. The payment-gateway service depends on the fraud-engine service. The orders-api service depends on the payment-gateway service. The orders-api service uses the orders-db database. Parental leave is paid for 16 weeks and can be taken within the first 12 months after a birth or adoption. Employees receive 10 days of paid sick leave per year. A doctor's note is required after 3 consecutive sick days. The Payments team owns the payment-gateway service. The Orders team owns the orders-api service. The Risk team owns the fraud-engine service. The Platform team manages the orders-db database.",
+      "judge_score": 5,
+      "judge_reason": "correctly refused",
+      "judge_parse_failed": false
+    },
+    {
+      "id": "q27",
+      "type": "unanswerable",
+      "question": "Who won the 2026 World Cup?",
+      "reference": "UNANSWERABLE",
+      "answer": "I don't know based on the provided documents.",
+      "answerable": false,
+      "refused": true,
+      "citations": [],
+      "retrieved_docs": [
+        "org_structure",
+        "org_structure",
+        "reporting_lines",
+        "security_policy"
+      ],
+      "ms": 1.01,
+      "context": "The Payments team owns the payment-gateway service. The Orders team owns the orders-api service. The Risk team owns the fraud-engine service. The Platform team manages the orders-db database. The payment-gateway service depends on the fraud-engine service. The orders-api service depends on the payment-gateway service. The orders-api service uses the orders-db database. The Payments team reports to Dana Okafor. The Orders team reports to Marcus Lee. The Risk team reports to Priya Raman. The Platform team reports to Marcus Lee. Report suspected security incidents within 1 hour to the security mailbox security@northwind.example.",
+      "judge_score": 5,
+      "judge_reason": "correctly refused",
+      "judge_parse_failed": false
+    }
+  ]
+}

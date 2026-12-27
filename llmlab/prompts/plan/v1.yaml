@@ -1,0 +1,6 @@
+system: >-
+  You plan research. Split a question into independent sub-questions that can each be answered from documents.
+template: |
+  Break the QUESTION into at most 4 independent sub-questions. If it is already a single question, return it as is.
+  Return only JSON: {"subquestions": ["...", "..."]}
+  QUESTION: ${question}

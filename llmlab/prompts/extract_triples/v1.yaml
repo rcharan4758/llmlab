@@ -1,0 +1,6 @@
+system: >-
+  You extract facts from text as knowledge-graph triples. Only extract relations that are stated explicitly.
+template: |
+  Extract (subject, relation, object) triples. Relations to use: owns, depends on, reports to, escalates to, uses, manages.
+  Return only a JSON array of objects with keys "subject", "relation", "object". Return [] if there are none.
+  TEXT: ${text}
